@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mireille</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  background: black;
+  color: white;
+}
+
+.bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("mireille-pochette.png") center/cover no-repeat;
+  filter: blur(35px) brightness(0.5);
+  transform: scale(1.2);
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: clamp(30px, 6vw, 60px);
+  margin-bottom: 20px;
+  letter-spacing: 3px;
+}
+
+.disc {
+  width: min(70vw, 360px);
+  height: min(70vw, 360px);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(255,150,50,0.4);
+  margin-bottom: 30px;
+  animation: spin 20s linear infinite;
+  animation-play-state: paused;
+}
+
+.disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.disc.playing {
+  animation-play-state: running;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.subtitle {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 14px 28px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  background: linear-gradient(135deg,#ffb347,#ff7e00);
+  color: white;
+  margin-bottom: 25px;
+}
+
+audio {
+  width: min(90vw, 400px);
+}
+
+.footer {
+  margin-top: 20px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<div class="container">
+
+  <div class="title">MIREILLE</div>
+
+  <div class="disc" id="disc">
+    <img src="mireille-pochette.png" alt="pochette">
+  </div>
+
+  <div class="subtitle">Joyeux anniversaire</div>
+
+  <button id="btn">Lancer la chanson</button>
+
+  <audio id="audio" controls>
+    <source src="mireille-anni.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="footer">Les créations de Titus</div>
+
+</div>
+
+<script>
+const audio = document.getElementById("audio");
+const btn = document.getElementById("btn");
+const disc = document.getElementById("disc");
+
+btn.addEventListener("click", async () => {
+  if(audio.paused){
+    try{
+      await audio.play();
+    }catch(e){}
+  } else {
+    audio.pause();
+  }
+});
+
+audio.addEventListener("play", () => {
+  disc.classList.add("playing");
+  btn.textContent = "Pause";
+});
+
+audio.addEventListener("pause", () => {
+  disc.classList.remove("playing");
+  btn.textContent = "Lancer la chanson";
+});
+
+audio.addEventListener("ended", () => {
+  disc.classList.remove("playing");
+  btn.textContent = "Rejouer";
+});
+</script>
+
+</body>
+</html>
